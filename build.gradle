@@ -44,7 +44,7 @@ kotlin {
 springBoot {
     // Default runnable app should be the server.
     // Keep the JSON->KV migration as an explicit task (see `runMigration`).
-    mainClass = 'taek.budget.server.ServerApplicationKt'
+    mainClass = 'taek.kv.server.ServerApplicationKt'
 }
 
 tasks.named('test') {

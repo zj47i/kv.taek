@@ -1,0 +1,29 @@
+# Stage 1: Build stage
+FROM eclipse-temurin:25-jdk-noble AS builder
+
+WORKDIR /build
+
+# Copy gradle wrapper and configuration (cached layer)
+COPY gradle/ gradle/
+COPY gradlew settings.gradle build.gradle ./
+
+# Download dependencies (cached if gradle files unchanged)
+RUN chmod +x gradlew && ./gradlew dependencies --no-daemon || true
+
+# Copy source code
+COPY src/ src/
+
+# Build application
+RUN ./gradlew bootJar -x test --no-daemon
+
+# Stage 2: Runtime stage
+FROM eclipse-temurin:25-jre-noble
+
+WORKDIR /app
+
+# Copy built JAR from builder
+COPY --from=builder /build/build/libs/server-*.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]
