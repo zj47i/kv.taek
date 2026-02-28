@@ -11,7 +11,7 @@ import taek.kv.server.dto.SetValueRequest
 import taek.kv.server.dto.SetValueResponse
 
 @RestController
-@RequestMapping("/budget")
+@RequestMapping("/")
 class KvController(
     private val storeFactory: EntityStoreFactory
 ) {

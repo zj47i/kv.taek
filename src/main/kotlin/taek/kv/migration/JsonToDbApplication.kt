@@ -12,7 +12,7 @@ import tools.jackson.databind.ObjectMapper
 import java.io.File
 import kotlin.collections.get
 
-@SpringBootApplication(scanBasePackages = ["taek.budget.server", "taek.budget.migration"])
+@SpringBootApplication(scanBasePackages = ["taek.kv.server", "taek.kv.migration"])
 class JsonToDbApplication
 
 @Component

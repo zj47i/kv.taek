@@ -12,12 +12,7 @@ class EntityStoreFactory(
     fun getStore(): EntityStore {
         val request = (RequestContextHolder.currentRequestAttributes() as ServletRequestAttributes).request
         val path = request.requestURI
-        
-        return when {
-            path.contains("/budget") -> kvStore
-            // 다른 경로에 따른 구현체
-            // path.contains("/redis") -> redisStore
-            else -> kvStore
-        }
+
+        return kvStore
     }
 }
