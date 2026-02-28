@@ -1,25 +1,27 @@
-package taek.budget.migration
+package taek.kv.migration
 
+import org.springframework.boot.ApplicationArguments
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.ApplicationRunner
 import org.springframework.stereotype.Component
 import org.springframework.context.ApplicationContext
 import org.springframework.boot.SpringApplication
-import taek.budget.server.BudgetKvEntity
-import taek.budget.server.BudgetKvRepository
+import taek.kv.server.KvEntity
+import taek.kv.server.KvRepository
 import tools.jackson.databind.ObjectMapper
 import java.io.File
+import kotlin.collections.get
 
 @SpringBootApplication(scanBasePackages = ["taek.budget.server", "taek.budget.migration"])
 class JsonToDbApplication
 
 @Component
 class JsonMigrationRunner(
-    private val repository: BudgetKvRepository,
+    private val repository: KvRepository,
     private val objectMapper: ObjectMapper,
     private val context: ApplicationContext
 ) : ApplicationRunner {
-    override fun run(args: org.springframework.boot.ApplicationArguments) {
+    override fun run(args: ApplicationArguments) {
         val transactionsFile = File("/home/taek/git/budget-tracker/data/budget-transactions.json")
         val categoriesFile = File("/home/taek/git/budget-tracker/data/budget-custom-categories.json")
 
@@ -32,7 +34,7 @@ class JsonMigrationRunner(
                 val transaction = transactionObj as Map<*, *>
                 val transactionJson = objectMapper.writeValueAsString(transaction)
                 val key = "transaction:${transaction["id"]}"
-                val entity = BudgetKvEntity(
+                val entity = KvEntity(
                     key,
                     namespace = "transaction",
                     value = transactionJson

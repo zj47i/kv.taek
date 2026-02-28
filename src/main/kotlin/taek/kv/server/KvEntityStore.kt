@@ -1,16 +1,16 @@
-package taek.budget.server
+package taek.kv.server
 
 import org.springframework.stereotype.Component
 import tools.jackson.databind.ObjectMapper
 
 @Component("kvStore")
-class KvBudgetEntityStore(
-    private val repository: BudgetKvRepository,
+class KvEntityStore(
+    private val repository: KvRepository,
     private val objectMapper: ObjectMapper
-) : BudgetEntityStore {
+) : EntityStore {
 
     override fun getNamespaceItems(namespace: String): Any? {
-        val entities = repository.findByNamespace(namespace) ?: return arrayOf<BudgetKvEntity>()
+        val entities = repository.findByNamespace(namespace) ?: return arrayOf<KvEntity>()
         return entities.map {
             if (it.value != null) {
                 objectMapper.readValue(it.value, Any::class.java)
@@ -31,10 +31,10 @@ class KvBudgetEntityStore(
         }
     }
     
-    override fun set(key: String, data: Any?): BudgetKvEntity {
+    override fun set(key: String, data: Any?): KvEntity {
         val jsonValue = objectMapper.writeValueAsString(data)
         val namespace = key.substringBeforeLast(":")
-        val entity = BudgetKvEntity(
+        val entity = KvEntity(
             key,
             namespace = namespace,
             value = jsonValue

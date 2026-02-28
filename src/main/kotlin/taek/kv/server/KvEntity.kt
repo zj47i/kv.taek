@@ -1,4 +1,4 @@
-package taek.budget.server
+package taek.kv.server
 
 import jakarta.persistence.*
 import org.hibernate.annotations.CreationTimestamp
@@ -7,7 +7,7 @@ import java.time.OffsetDateTime
 
 @Entity
 @Table(name = "budget_kv_store")
-data class BudgetKvEntity(
+data class KvEntity(
     @Id()
     @Column(name = "key", nullable = false)
     val key: String,

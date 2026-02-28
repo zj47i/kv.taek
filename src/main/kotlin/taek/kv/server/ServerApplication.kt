@@ -1,4 +1,4 @@
-package taek.budget.server
+package taek.kv.server
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication

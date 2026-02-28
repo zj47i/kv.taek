@@ -1,4 +1,4 @@
-package taek.budget.server.dto
+package taek.kv.server.dto
 
 /**
  * Standard API response wrapper for successful responses

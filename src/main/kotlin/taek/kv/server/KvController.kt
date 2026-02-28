@@ -1,14 +1,19 @@
-package taek.budget.server
+package taek.kv.server
 
 import org.springframework.http.ResponseEntity
 import org.springframework.http.MediaType
 import org.springframework.web.bind.annotation.*
-import taek.budget.server.dto.*
+import taek.kv.server.dto.ApiResponse
+import taek.kv.server.dto.GetByKeyResponse
+import taek.kv.server.dto.GetByNamespaceResponse
+import taek.kv.server.dto.GetKeysResponse
+import taek.kv.server.dto.SetValueRequest
+import taek.kv.server.dto.SetValueResponse
 
 @RestController
 @RequestMapping("/budget")
-class BudgetKvController(
-    private val storeFactory: BudgetEntityStoreFactory
+class KvController(
+    private val storeFactory: EntityStoreFactory
 ) {
 
     @GetMapping("/namespace/items", produces = [MediaType.APPLICATION_JSON_VALUE])

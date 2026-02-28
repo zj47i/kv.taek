@@ -1,6 +1,6 @@
-package taek.budget.server.dto
+package taek.kv.server.dto
 
-import taek.budget.server.BudgetKvEntity
+import taek.kv.server.KvEntity
 
 /**
  * Request for POST /{namespace}
@@ -33,7 +33,7 @@ data class GetByNamespaceResponse(
  * Response for POST /{type}
  */
 data class SetValueResponse(
-    val entity: BudgetKvEntity
+    val entity: KvEntity
 )
 
 /**

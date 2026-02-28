@@ -1,4 +1,4 @@
-package taek.budget.server
+package taek.kv.server
 
 import jakarta.transaction.Transactional
 import org.springframework.data.jpa.repository.JpaRepository
@@ -17,14 +17,14 @@ import org.springframework.stereotype.Repository
  * - keys() -> findAllKeys()
  */
 @Repository
-interface BudgetKvRepository : JpaRepository<BudgetKvEntity, String> {
-    fun findByNamespace(type: String): List<BudgetKvEntity>?
+interface KvRepository : JpaRepository<KvEntity, String> {
+    fun findByNamespace(type: String): List<KvEntity>?
 
-    @Query("SELECT DISTINCT k.namespace FROM BudgetKvEntity k")
+    @Query("SELECT DISTINCT k.namespace FROM KvEntity k")
     fun findAllNamespaces(): List<String>
 
     @Transactional
     fun deleteByKey(key: String)
     
-    fun findByKey(idKey: String): MutableList<BudgetKvEntity>
+    fun findByKey(idKey: String): MutableList<KvEntity>
 }
